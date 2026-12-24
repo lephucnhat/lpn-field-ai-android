@@ -175,6 +175,16 @@ def extract_apk_info(apk_path: Path, aapt2_bin: Optional[str]) -> Dict[str, Any]
     m_tgt = re.search(r"targetSdkVersion:'([^']+)'", txt)
     if m_tgt:
         info["target_sdk"] = m_tgt.group(1)
+    # Inspect bundled native ABIs directly from APK zip entries
+    abis = set()
+    try:
+        with zipfile.ZipFile(apk_path, "r") as zf:
+            for nm in zf.namelist():
+                if nm.startswith("lib/") and nm.count("/") >= 2:
+                    abis.add(nm.split("/")[1])
+    except Exception:
+        pass
+    info["native_abis"] = sorted(abis)
     return info
 
 
@@ -336,6 +346,8 @@ def run_single_app_benchmark(
         res["ok"] = False
         res["test1_install"] = {
             "installed": False,
+            "apk_mb": apk_info["apk_mb"],
+            "apk_bytes": apk_info["apk_bytes"],
             "install_sec": ins_sec,
             "error": (p_ins.stdout + p_ins.stderr).strip()[:300],
         }
@@ -586,6 +598,7 @@ def main() -> int:
         "model": adb_shell("getprop ro.product.model"),
         "android_version": adb_shell("getprop ro.build.version.release"),
         "api_level": adb_shell("getprop ro.build.version.sdk"),
+        "abilist": adb_shell("getprop ro.product.cpu.abilist"),
         "screen": f"{screen_w}x{screen_h}",
     }
     print(f"[DEVICE] {device_info}", flush=True)
