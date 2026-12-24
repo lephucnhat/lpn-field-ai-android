@@ -1,6 +1,6 @@
-# LPN Field AI V11 — Android Native APK Builder
+# LPN Field AI V12 — Android Native APK Builder
 
-Kho GitHub Actions chuyên biệt để biên dịch tệp cài đặt **Signed Release APK** (`< 15 MB`, Android `8–15`, `ForegroundGpsService` chạy ngầm **8+ giờ tắt màn hình**) cho hệ thống **LPN Field AI**.
+Kho GitHub Actions chuyên biệt để biên dịch tệp cài đặt **Signed Release APK** (`< 15 MB`, Android `8–15 / API 35`, `ForegroundGpsService` chạy ngầm **8+ giờ tắt màn hình**) cho hệ thống **LPN Field AI**.
 
 - **Tải bản cài đặt mới nhất (1 chạm, không cần đăng nhập):**
   https://github.com/lephucnhat/lpn-field-ai-android/releases/latest/download/LPN-Field-AI-Android.apk

@@ -1,7 +1,7 @@
-/* LPN Field AI V11 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
+/* LPN Field AI V12 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
 'use strict';
 
-var CACHE_NAME = 'lpn-field-ai-v11-2b2432d6';
+var CACHE_NAME = 'lpn-field-ai-v12-751b8525';
 var TILE_CACHE = 'lpn-field-tiles-v4';
 
 var SHELL_ASSETS = [
@@ -38,6 +38,7 @@ var SHELL_ASSETS = [
   './assets/js/team-logistics.js',
   './assets/js/cloud-sync.js',
   './assets/js/i18n.js',
+  './assets/js/lazy-loader.js',
   './assets/js/camera-watermark.js',
   './assets/js/exporters.js',
   './assets/js/ai-copilot.js',

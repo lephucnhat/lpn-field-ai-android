@@ -1,8 +1,15 @@
 {
-  "current_version": "V11",
-  "build": 11,
-  "updated_at": "24/12 22:50",
+  "current_version": "V12",
+  "build": 12,
+  "updated_at": "25/12 00:15",
   "history": [
+    {
+      "version": "V12",
+      "ts": "25/12 00:15",
+      "model": "system-stabilize+verified",
+      "title": "Chốt hạ bản ổn định thực địa V12: Lazy-load Cold Start, Android 15 (targetSdk=35) & Nhịp bảo trì 24H",
+      "detail": "Tái cấu trúc nạp script sang tải lười (lazy-loader.js, 10 script lõi khởi động, pre-cache 100% offline trong sw.js) cho species-db.js (135 KB), mbtiles-reader.js, dem-geotiff.js, cad-print.js, team-logistics.js, cloud-sync.js, qr-share.js, turf & geoman. Nâng chuẩn Android 15 (compileSdk=35, targetSdk=35, edge-to-edge WindowInsets & env(safe-area-inset-*)), giữ nguyên 133× .mbtiles File.slice() B-tree + 5.000 lô Canvas, chuyển lịch tự tối ưu sang 24H (04:45 sáng hàng ngày) ở chế độ ổn định."
+    },
     {
       "version": "V11",
       "ts": "24/12 22:50",

@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="LPN Field AI V11 — Web-PWA GIS hiện trường 12/12 trục: MBTiles, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Tổ đội Chấm cơm, Đồng bộ Google Drive, 4 ngôn ngữ VI/EN/LO/ID & 4 Trụ cột AI.">
-  <title>LPN Field AI V11 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
+  <meta name="description" content="LPN Field AI V12 — Web-PWA GIS hiện trường 12/12 trục: Lazy-load Cold Start siêu tốc, MBTiles 133×, 5.000 lô Canvas, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Android 15 (API 35) & 4 Trụ cột AI.">
+  <title>LPN Field AI V12 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./assets/vendor/leaflet.min.css">
-  <link rel="stylesheet" href="./assets/vendor/geoman.min.css">
   <link rel="stylesheet" href="./assets/css/lpn-field.css">
 </head>
 <body>
@@ -20,7 +19,7 @@
         <img src="./assets/icon-192.png" alt="Logo LPN Field AI" class="brand-logo">
         <span class="brand-title">LPN Field&nbsp;AI</span>
         <span id="netStatusBadge" class="status-pill pill-online">Online</span>
-        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V11 • 24/12</button>
+        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V12 • 25/12</button>
       </div>
       <div class="header-controls">
         <button id="btnFontDown" type="button" class="hdr-btn" title="Giảm cỡ chữ">A-</button>
@@ -36,7 +35,7 @@
   </div>
 
   <div id="swUpdateBanner" class="update-banner" hidden>
-    <span id="swUpdateText">🚀 Có bản V11 mới — Chạm để cập nhật ngay</span>
+    <span id="swUpdateText">🚀 Có bản V12 mới — Chạm để cập nhật ngay</span>
     <button id="btnSwBannerUpdate" type="button" class="btn-mini btn-update-cta">Cập nhật ngay</button>
   </div>
 
@@ -492,13 +491,33 @@
       </div>
 
       <div class="card">
-        <h2>Plugin QGIS Desktop &amp; Bản Native Android (.APK &lt; 15 MB)</h2>
-        <p style="margin:4px 0 8px;">
-          • <strong>QGIS 3.22+:</strong> Tải tệp ZIP cài qua <em>Plugins → Install from ZIP</em> (tự nạp GeoJSON + .qml + VN-2000 + Sentinel-2 EUDR).<br>
-          • <strong>Android Native Foreground GPS:</strong> Thư mục <code>native_capacitor\</code> đã kèm <code>ForegroundGpsService.java</code> chạy ngầm 8+ giờ tắt màn hình, build đám mây qua GitHub Actions (0 MB cài lên ổ <code>C:\</code>).
-        </p>
-        <div class="toolbar-row">
-          <a class="btn btn-primary" href="./tools/LPN_Field_QGIS_Bridge.zip" download style="text-decoration:none;">🔌 Tải Plugin QGIS (.zip)</a>
+        <h2>App Android Native (.APK) &amp;&nbsp;Plugin&nbsp;QGIS</h2>
+        <div class="apk-download-layout">
+          <div class="apk-info-col">
+            <p style="margin:4px 0 8px;">
+              <strong>2 lựa chọn linh hoạt:</strong> Dùng ngay Web-PWA (iPhone / Android / PC, 0 cài đặt) hoặc cài <strong>App Native Android</strong> để ghi GPS ngầm <strong>8+ giờ khi tắt hẳn phím&nbsp;nguồn</strong> đi rừng dài ngày.
+            </p>
+            <div class="apk-meta-strip">
+              <span>📦 Phiên bản: <strong>V11 (v11.0.0)</strong></span>
+              <span>⚖️ Dung lượng: <strong>3.28 MB</strong></span>
+              <span>🤖 Hỗ trợ: <strong>Android 8–15</strong></span>
+              <span>🛡️ Chữ ký: <strong>apksigner PASS</strong></span>
+              <span class="apk-sha-line">🔑 SHA-256: <code id="apkSha256Short">236ac41876ff…441c7</code>
+                <button id="btnCopyApkSha256" type="button" class="btn-mini" data-sha="236ac41876ff5b4820de6ee4a358571db057f7dfc6dcf5cb8a303c4ad7a441c7" title="Sao chép toàn bộ mã SHA-256">📋 Copy SHA-256</button>
+              </span>
+            </div>
+            <div class="toolbar-row">
+              <a id="btnDownloadAndroidApk" class="btn btn-primary" href="https://github.com/lephucnhat/lpn-field-ai-android/releases/latest/download/LPN-Field-AI-Android.apk" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">📱 Tải App Android (.APK — Đo GPS tắt màn hình)</a>
+              <a class="btn" href="./tools/LPN_Field_QGIS_Bridge.zip" download style="text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">🔌 Tải Plugin QGIS (.zip)</a>
+            </div>
+            <p style="margin:6px 0 0;font-size:0.88rem;color:var(--muted);">
+              <strong>Hướng dẫn cài 2 bước cho người mới:</strong> (1) Chạm nút tải tệp <code>LPN-Field-AI-Android.apk</code> (không cần đăng nhập GitHub) → (2) Mở tệp vừa tải, bật <em>"Cho phép cài từ nguồn này"</em> nếu Android hỏi → bấm <strong>Cài đặt</strong>.
+            </p>
+          </div>
+          <div class="apk-qr-box">
+            <canvas id="apkDownloadQrCanvas" width="160" height="160" aria-label="Mã QR tải App Android LPN Field AI"></canvas>
+            <div class="apk-qr-caption">Quét từ điện thoại Android để tải thẳng .APK</div>
+          </div>
         </div>
       </div>
 
@@ -522,13 +541,13 @@
   </main>
 
   <footer class="app-footer">
-    <strong>LPN Field AI V11</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
+    <strong>LPN Field AI V12</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
   </footer>
 
   <!-- OLED Pocket Tracker Overlay -->
   <div id="oledPocketOverlay" class="oled-overlay" hidden aria-hidden="true">
     <div class="oled-inner">
-      <div class="oled-title">LPN FIELD AI V11 • ĐANG GHI GPS NGẦM</div>
+      <div class="oled-title">LPN FIELD AI V12 • ĐANG GHI GPS NGẦM</div>
       <div id="oledWakeStatus" class="oled-sub">Wake Lock: ĐANG GIỮ SÁNG</div>
       <div id="oledPowerSave" class="oled-sub" style="color:#fcd34d;">Chế độ thích ứng: Đang dò tốc độ…</div>
       <div class="oled-stats">
@@ -603,33 +622,16 @@
   <div id="printReportSection" class="print-only"></div>
   <div id="toastBar" class="toast-bar" role="status" aria-live="polite"></div>
 
+  <!-- Critical Path (10 core local scripts; heavy & secondary modules lazy-loaded via lazy-loader.js, 100% SW-cached offline) -->
   <script src="./assets/vendor/leaflet.min.js"></script>
-  <script src="./assets/vendor/geoman.min.js"></script>
-  <script src="./assets/vendor/turf.min.js"></script>
-  <script src="./assets/vendor/pmtiles.min.js"></script>
-  <script src="./assets/vendor/shp.min.js"></script>
   <script src="./assets/vendor/dexie.min.js"></script>
   <script src="./assets/js/vn2000.js"></script>
-  <script src="./assets/js/species-db.js"></script>
-  <script src="./assets/js/otc-engine.js"></script>
   <script src="./assets/js/offline-tiles.js"></script>
-  <script src="./assets/js/shapefile-loader.js"></script>
   <script src="./assets/js/gis-engine.js"></script>
   <script src="./assets/js/storage-idb.js"></script>
-  <script src="./assets/js/zip-mini.js"></script>
   <script src="./assets/js/pocket-tracker.js"></script>
-  <script src="./assets/js/backup-shield.js"></script>
-  <script src="./assets/js/qr-share.js"></script>
-  <script src="./assets/js/field-tools.js"></script>
-  <script src="./assets/js/mbtiles-reader.js"></script>
-  <script src="./assets/js/dem-geotiff.js"></script>
-  <script src="./assets/js/cad-print.js"></script>
-  <script src="./assets/js/team-logistics.js"></script>
-  <script src="./assets/js/cloud-sync.js"></script>
   <script src="./assets/js/i18n.js"></script>
-  <script src="./assets/js/camera-watermark.js"></script>
-  <script src="./assets/js/exporters.js"></script>
-  <script src="./assets/js/ai-copilot.js"></script>
+  <script src="./assets/js/lazy-loader.js"></script>
   <script src="./assets/js/app.js"></script>
 </body>
 </html>

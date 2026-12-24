@@ -92,6 +92,30 @@
     });
   }
 
+  function saveFeaturesBulk(list) {
+    var items = Array.isArray(list) ? list : [];
+    if (!items.length) return Promise.resolve(0);
+    return openDb().then(function (db) {
+      if (!db) {
+        var arr = lsRead(LS_FALLBACK_FEATURES, []);
+        var byId = {};
+        for (var k = 0; k < arr.length; k++) if (arr[k] && arr[k].id) byId[arr[k].id] = arr[k];
+        for (var i = 0; i < items.length; i++) if (items[i] && items[i].id) byId[items[i].id] = items[i];
+        lsWrite(LS_FALLBACK_FEATURES, Object.keys(byId).map(function (id) { return byId[id]; }));
+        return items.length;
+      }
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(STORE_FEATURES, 'readwrite');
+        var st = tx.objectStore(STORE_FEATURES);
+        for (var j = 0; j < items.length; j++) {
+          if (items[j] && items[j].id) st.put(items[j]);
+        }
+        tx.oncomplete = function () { resolve(items.length); };
+        tx.onerror = function () { reject(tx.error || new Error('Lỗi lưu hàng loạt IndexedDB')); };
+      });
+    });
+  }
+
   function replaceAllFeatures(list) {
     var items = Array.isArray(list) ? list : [];
     return openDb().then(function (db) {
@@ -248,6 +272,7 @@
   root.LPN_DB = {
     init: openDb,
     saveFeature: saveFeature,
+    saveFeaturesBulk: saveFeaturesBulk,
     replaceAllFeatures: replaceAllFeatures,
     getAllFeatures: getAllFeatures,
     deleteFeature: deleteFeature,

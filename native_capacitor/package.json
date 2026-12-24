@@ -1,8 +1,8 @@
 {
   "name": "lpn-field-ai-native-android",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
-  "description": "Khung đóng gói Signed Release APK Android (< 15 MB, Android 8–15, ForegroundGpsService 8h+ tắt màn hình) cho LPN Field AI V11 bằng Capacitor 6 + GitHub Actions.",
+  "description": "Khung đóng gói Signed Release APK Android (< 15 MB, Android 8–15 / API 35, edge-to-edge, ForegroundGpsService 8h+ tắt màn hình) cho LPN Field AI V12 bằng Capacitor 6 + GitHub Actions.",
   "scripts": {
     "sync": "npx cap sync android",
     "open": "npx cap open android",

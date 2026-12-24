@@ -1,15 +1,15 @@
 {
   "app": "LPN Field AI",
-  "version": "V11",
-  "sw_cache_name": "lpn-field-ai-v11-2b2432d6",
-  "packaged_at": "2026-12-24T23:27:44",
-  "file_count": 38,
-  "total_bytes": 1847553,
+  "version": "V12",
+  "sw_cache_name": "lpn-field-ai-v12-751b8525",
+  "packaged_at": "2026-12-25T00:14:46",
+  "file_count": 39,
+  "total_bytes": 1905063,
   "files": [
     {
       "path": "assets/css/lpn-field.css",
-      "bytes": 19220,
-      "sha256": "52aa1fc7670cf5188e09b12f70bd9023a21f2b356430ec4fb8b76b6036501f4e"
+      "bytes": 20878,
+      "sha256": "12b1db9aecd54e0d89a4f59db0ae0ec3e51afc046b8fb1f7b5884beeaf3d3c79"
     },
     {
       "path": "assets/icon-192.png",
@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 99261,
-      "sha256": "ae2cbc4e61b13ad4b100411cc807d7f531bd2475678f7af8787a339ccb3647eb"
+      "bytes": 116300,
+      "sha256": "8ec4691b83fb101804ffaab99bc5d7bb22480696d3ac23dd9256df4459a593e7"
     },
     {
       "path": "assets/js/backup-shield.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "assets/js/gis-engine.js",
-      "bytes": 19790,
-      "sha256": "1146b29b0ca33011e84dc29bdd80763db6e56791013eecdfa0ca38e1dc5fae64"
+      "bytes": 23832,
+      "sha256": "9e3d3cda9d5cd85a329a06b72e214739878614dd2d1dde695f05b57ea6a2e491"
     },
     {
       "path": "assets/js/i18n.js",
@@ -77,9 +77,14 @@
       "sha256": "adba9dbbd74a57e92ccea057ade4d837d742ac340e599d925c27832088412a95"
     },
     {
+      "path": "assets/js/lazy-loader.js",
+      "bytes": 6466,
+      "sha256": "d410725afd39919f5a14170543fd5566269e460f28219db4f98886784f74e1b2"
+    },
+    {
       "path": "assets/js/mbtiles-reader.js",
-      "bytes": 11984,
-      "sha256": "45ebfd56efef428ee7aa7f1fbd694a23366efb454f2fa770dd6bf645ee885e34"
+      "bytes": 37428,
+      "sha256": "8b25cd34ddf15e141121a58f54822d31f88edfb13afedd1326daa899c157b8e6"
     },
     {
       "path": "assets/js/offline-tiles.js",
@@ -113,8 +118,8 @@
     },
     {
       "path": "assets/js/storage-idb.js",
-      "bytes": 8494,
-      "sha256": "0e9608f183cba074efb42c804197d8991cf5f4e8a794575318b0c39be706906b"
+      "bytes": 9613,
+      "sha256": "464cf58050a8c9693395c9671b11da3883b2b04ba64f3a70ec244ff75d6c9188"
     },
     {
       "path": "assets/js/team-logistics.js",
@@ -173,13 +178,13 @@
     },
     {
       "path": "evolution_log.json",
-      "bytes": 4981,
-      "sha256": "d4441608b3512620a97d96a46c98a456dc984d5b505e2a63830cfb644e089552"
+      "bytes": 5799,
+      "sha256": "d8d623e6c2434cf6e502db5064fca25d5bafeb83c45b787f8fc3dac2232259c0"
     },
     {
       "path": "index.html",
-      "bytes": 42789,
-      "sha256": "bbdebae90f8a256022794255cc2d5a589ccabd5fcd8d1dbad7caf89a087630e0"
+      "bytes": 43680,
+      "sha256": "ef578c4568c7e8db51f6ad37846538ef5179073bc8ce79fddfe240cc0c968d55"
     },
     {
       "path": "manifest.webmanifest",
@@ -188,8 +193,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 3866,
-      "sha256": "c101814605105383d6c09711e5752f52aeac73ce1830723ba2ef04b4054d2b95"
+      "bytes": 3899,
+      "sha256": "9a68ac0e4ab3370a2519344e7df1db675255a0ebf3edfe4f767e4c77243b48b8"
     },
     {
       "path": "tools/LPN_Field_QGIS_Bridge.zip",

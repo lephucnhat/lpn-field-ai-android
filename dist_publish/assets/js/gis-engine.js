@@ -534,10 +534,114 @@
     });
   }
 
+  function fastBbox(feature) {
+    if (!feature || !feature.geometry) return null;
+    var g = feature.geometry;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    function visit(c) {
+      if (!c) return;
+      if (typeof c[0] === 'number' && typeof c[1] === 'number') {
+        if (c[0] < minX) minX = c[0];
+        if (c[0] > maxX) maxX = c[0];
+        if (c[1] < minY) minY = c[1];
+        if (c[1] > maxY) maxY = c[1];
+      } else if (Array.isArray(c)) {
+        for (var i = 0; i < c.length; i++) visit(c[i]);
+      }
+    }
+    visit(g.coordinates);
+    if (!isFinite(minX)) return null;
+    return [minX, minY, maxX, maxY];
+  }
+
+  function fastPolygonMetrics(ring) {
+    // Equirectangular local projection (fast O(V), accurate <0.1% for forestry lots)
+    if (!Array.isArray(ring) || ring.length < 4) {
+      return { areaM2: 0, areaHa: 0, perimeterM: 0, centroid: null, vertexCount: 0 };
+    }
+    var n = ring.length;
+    var latSum = 0, lonSum = 0;
+    for (var i = 0; i < n - 1; i++) { lonSum += ring[i][0]; latSum += ring[i][1]; }
+    var cLon = lonSum / (n - 1);
+    var cLat = latSum / (n - 1);
+    var mLat = 111132.92;
+    var mLon = 111412.84 * Math.cos(cLat * Math.PI / 180);
+    var area = 0, perim = 0;
+    for (var j = 0; j < n - 1; j++) {
+      var x1 = (ring[j][0] - cLon) * mLon;
+      var y1 = (ring[j][1] - cLat) * mLat;
+      var x2 = (ring[j + 1][0] - cLon) * mLon;
+      var y2 = (ring[j + 1][1] - cLat) * mLat;
+      area += (x1 * y2 - x2 * y1);
+      var dx = x2 - x1, dy = y2 - y1;
+      perim += Math.sqrt(dx * dx + dy * dy);
+    }
+    var areaM2 = Math.abs(area) * 0.5;
+    return {
+      areaM2: areaM2,
+      areaHa: areaM2 / 10000,
+      perimeterM: perim,
+      centroid: [cLon, cLat],
+      vertexCount: n - 1
+    };
+  }
+
+  function recomputeTopologyBulk(features, vn2000Lib, lon0, k0) {
+    // O(N) fast pass for large field datasets (> 200 lots) to avoid O(N^2) mobile freeze
+    var minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+    for (var i = 0; i < features.length; i++) {
+      var f = features[i];
+      if (!f || !f.geometry) continue;
+      var bb = fastBbox(f);
+      if (!bb) continue;
+      f._bbox = bb;
+      if (bb[0] < minLon) minLon = bb[0];
+      if (bb[1] < minLat) minLat = bb[1];
+      if (bb[2] > maxLon) maxLon = bb[2];
+      if (bb[3] > maxLat) maxLat = bb[3];
+
+      f.properties = f.properties || {};
+      var g = f.geometry;
+      var m = { areaM2: 0, areaHa: 0, perimeterM: 0, lengthM: 0, lengthKm: 0, vertexCount: 0 };
+      var cen = null;
+      if (g.type === 'Point') {
+        m.vertexCount = 1;
+        cen = [g.coordinates[0], g.coordinates[1]];
+      } else if (g.type === 'Polygon') {
+        var ring = (g.coordinates && g.coordinates[0]) || [];
+        var pm = fastPolygonMetrics(ring);
+        m.areaM2 = pm.areaM2; m.areaHa = pm.areaHa; m.perimeterM = pm.perimeterM; m.vertexCount = pm.vertexCount;
+        cen = pm.centroid;
+      } else if (g.type === 'LineString') {
+        var coords = g.coordinates || [];
+        m.vertexCount = coords.length;
+        var lenM = 0;
+        for (var j = 1; j < coords.length; j++) {
+          var latMid = (coords[j - 1][1] + coords[j][1]) * 0.5 * Math.PI / 180;
+          var dxL = (coords[j][0] - coords[j - 1][0]) * 111412.84 * Math.cos(latMid);
+          var dyL = (coords[j][1] - coords[j - 1][1]) * 111132.92;
+          lenM += Math.sqrt(dxL * dxL + dyL * dyL);
+        }
+        m.lengthM = lenM; m.lengthKm = lenM / 1000;
+        cen = coords[0] || null;
+      } else {
+        cen = [(bb[0] + bb[2]) * 0.5, (bb[1] + bb[3]) * 0.5];
+      }
+      f.properties.metrics = m;
+      f.properties.topologyIssues = f.properties.topologyIssues || [];
+      if (cen && vn2000Lib && vn2000Lib.wgs84ToVn2000) {
+        f.properties.vn2000 = vn2000Lib.wgs84ToVn2000(cen[1], cen[0], lon0, k0);
+      }
+    }
+    return isFinite(minLon) ? [minLon, minLat, maxLon, maxLat] : null;
+  }
+
   return {
     signedRingArea: signedRingArea,
     normalizePolygonEudrRfc7946: normalizePolygonEudrRfc7946,
     analyzeGeometry: analyzeGeometry,
+    fastBbox: fastBbox,
+    recomputeTopologyBulk: recomputeTopologyBulk,
     trackPointsToLine: trackPointsToLine,
     trackPointsToPolygon: trackPointsToPolygon,
     filterTrackPoints: filterTrackPoints,
