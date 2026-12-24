@@ -1,0 +1,200 @@
+{
+  "app": "LPN Field AI",
+  "version": "V11",
+  "sw_cache_name": "lpn-field-ai-v11-2b2432d6",
+  "packaged_at": "2026-12-24T23:23:39",
+  "file_count": 38,
+  "total_bytes": 1847553,
+  "files": [
+    {
+      "path": "assets/css/lpn-field.css",
+      "bytes": 19220,
+      "sha256": "52aa1fc7670cf5188e09b12f70bd9023a21f2b356430ec4fb8b76b6036501f4e"
+    },
+    {
+      "path": "assets/icon-192.png",
+      "bytes": 4351,
+      "sha256": "cb1a7a4e76d5640d739bb097ff0ffd12bf6ced99c844bec74aa8950f2801d1d0"
+    },
+    {
+      "path": "assets/icon-512.png",
+      "bytes": 13808,
+      "sha256": "2f5b97d8a9347eaaf67d00d48ba22cf7300f39b1aee2f7e7f506bbf9210b45c4"
+    },
+    {
+      "path": "assets/js/ai-copilot.js",
+      "bytes": 18618,
+      "sha256": "0dabed6a5f7ed533feb45cf035872619fc7f8cbbff86458100f723480d78db3c"
+    },
+    {
+      "path": "assets/js/app.js",
+      "bytes": 99261,
+      "sha256": "ae2cbc4e61b13ad4b100411cc807d7f531bd2475678f7af8787a339ccb3647eb"
+    },
+    {
+      "path": "assets/js/backup-shield.js",
+      "bytes": 8989,
+      "sha256": "7ddf94d19e10e6c956b3490972fec9b441bf1e50c235e1dc0852b5ed3499dee9"
+    },
+    {
+      "path": "assets/js/cad-print.js",
+      "bytes": 13649,
+      "sha256": "48ef529a169e89e1fc4bdebc82e35dd1f4945a4baded47b9e2073ae4c0bf7c8c"
+    },
+    {
+      "path": "assets/js/camera-watermark.js",
+      "bytes": 3713,
+      "sha256": "5dafbb15d927b6d3352343bcfec437c7d0454b7a4e53ccc4edcaf751f854a3a5"
+    },
+    {
+      "path": "assets/js/cloud-sync.js",
+      "bytes": 2883,
+      "sha256": "89df010a7599bacc8f2bf9cbe1484069c35cdfd4ab2f32ccb4c89464f7df655d"
+    },
+    {
+      "path": "assets/js/dem-geotiff.js",
+      "bytes": 9623,
+      "sha256": "f48f180ac7aa00289f06be13640ecff13b4ad0a36c65ec061bfc9520d95a627d"
+    },
+    {
+      "path": "assets/js/exporters.js",
+      "bytes": 30674,
+      "sha256": "bcfc7abe64f391dd9a9ac3099c70d893616a4887e122259bd0403a089334e2e7"
+    },
+    {
+      "path": "assets/js/field-tools.js",
+      "bytes": 10023,
+      "sha256": "01f6d79cd140ae55016e2ee316cc30927d08753313d7c22c200c609bc4e60a9b"
+    },
+    {
+      "path": "assets/js/gis-engine.js",
+      "bytes": 19790,
+      "sha256": "1146b29b0ca33011e84dc29bdd80763db6e56791013eecdfa0ca38e1dc5fae64"
+    },
+    {
+      "path": "assets/js/i18n.js",
+      "bytes": 5852,
+      "sha256": "adba9dbbd74a57e92ccea057ade4d837d742ac340e599d925c27832088412a95"
+    },
+    {
+      "path": "assets/js/mbtiles-reader.js",
+      "bytes": 11984,
+      "sha256": "45ebfd56efef428ee7aa7f1fbd694a23366efb454f2fa770dd6bf645ee885e34"
+    },
+    {
+      "path": "assets/js/offline-tiles.js",
+      "bytes": 7058,
+      "sha256": "8e305eb8ea957eeb6eb618cc69fbf19e343aa8dcddc11e6e13cfa92ccd931360"
+    },
+    {
+      "path": "assets/js/otc-engine.js",
+      "bytes": 11536,
+      "sha256": "4bea5132994effd765ce7a92f94e37705fc13189124ca0c14f7a82edd1e478f3"
+    },
+    {
+      "path": "assets/js/pocket-tracker.js",
+      "bytes": 15448,
+      "sha256": "b86671a31fa7ef4e5a151b6b9c7896b342a32f41dc4789f68a8dd68ec5e89170"
+    },
+    {
+      "path": "assets/js/qr-share.js",
+      "bytes": 21704,
+      "sha256": "103a31f9c86a3d5530dee125f10a28cb366661ad94ec88028ba0ecc59111ba46"
+    },
+    {
+      "path": "assets/js/shapefile-loader.js",
+      "bytes": 4637,
+      "sha256": "a772d4c8d2b87012c384dcf552030dc2c375fe865b894b8538e82c0859114e08"
+    },
+    {
+      "path": "assets/js/species-db.js",
+      "bytes": 135546,
+      "sha256": "35d034078ef90627e8c3edbe5e3ea30e0eeea24c4d8d2a267b5dbe934e1b7ab2"
+    },
+    {
+      "path": "assets/js/storage-idb.js",
+      "bytes": 8494,
+      "sha256": "0e9608f183cba074efb42c804197d8991cf5f4e8a794575318b0c39be706906b"
+    },
+    {
+      "path": "assets/js/team-logistics.js",
+      "bytes": 5019,
+      "sha256": "cc4c9df3d5d1001269c0f8f55acb43db9450a361fcd3a14b63cca353d66d6c6b"
+    },
+    {
+      "path": "assets/js/vn2000.js",
+      "bytes": 18729,
+      "sha256": "4f3796897be04783315ee88611dfbb3309fc4fce8442934333d2eb14f9ed26a4"
+    },
+    {
+      "path": "assets/js/zip-mini.js",
+      "bytes": 11401,
+      "sha256": "50545ff3c1c072108faf1c37aa580536d8dd77661bd0815b0c57413991671faf"
+    },
+    {
+      "path": "assets/vendor/dexie.min.js",
+      "bytes": 94277,
+      "sha256": "b9fd8544083922bd20ce471c4018bd72282ed769413c4854082995690c6b9620"
+    },
+    {
+      "path": "assets/vendor/geoman.min.css",
+      "bytes": 24126,
+      "sha256": "13e1aa16cf38534fbff7545b74b64c3e84ca171820d882c308c69b76884a4be2"
+    },
+    {
+      "path": "assets/vendor/geoman.min.js",
+      "bytes": 284975,
+      "sha256": "a57ef4f87153a2fc0cb7a12bf43e1a4e282a01336af02cff6d8f198f70c7eba8"
+    },
+    {
+      "path": "assets/vendor/leaflet.min.css",
+      "bytes": 14806,
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+    },
+    {
+      "path": "assets/vendor/leaflet.min.js",
+      "bytes": 147552,
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    {
+      "path": "assets/vendor/pmtiles.min.js",
+      "bytes": 51739,
+      "sha256": "367c19f8936d1d6c1b1820b0dee053f793fc29277655c3e471f5ed4d37b5f045"
+    },
+    {
+      "path": "assets/vendor/shp.min.js",
+      "bytes": 99663,
+      "sha256": "0106283a798b517a526cf53d69edc143ddda7e4955a82927bb6320e36009f3cf"
+    },
+    {
+      "path": "assets/vendor/turf.min.js",
+      "bytes": 563527,
+      "sha256": "d5786c08ae4e988b37aa5c26de32b051ec2e4680f602f2a98ca3bc4b328e3432"
+    },
+    {
+      "path": "evolution_log.json",
+      "bytes": 4981,
+      "sha256": "d4441608b3512620a97d96a46c98a456dc984d5b505e2a63830cfb644e089552"
+    },
+    {
+      "path": "index.html",
+      "bytes": 42789,
+      "sha256": "bbdebae90f8a256022794255cc2d5a589ccabd5fcd8d1dbad7caf89a087630e0"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 756,
+      "sha256": "a9ffa9abfca614e9eada2e69832c83d59f99fe6fad94a787328a029cb3b707bd"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 3866,
+      "sha256": "c101814605105383d6c09711e5752f52aeac73ce1830723ba2ef04b4054d2b95"
+    },
+    {
+      "path": "tools/LPN_Field_QGIS_Bridge.zip",
+      "bytes": 2486,
+      "sha256": "a83fc8d5acfcfedb40d6b988e172de3750615bbf9bec5bd707febe41cca42dc0"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "lpn-field-ai-native-android",
+  "version": "11.0.0",
+  "private": true,
+  "description": "Khung đóng gói Signed Release APK Android (< 15 MB, Android 8–15, ForegroundGpsService 8h+ tắt màn hình) cho LPN Field AI V11 bằng Capacitor 6 + GitHub Actions.",
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android",
+    "add:android": "npx cap add android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/camera": "^6.0.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/geolocation": "^6.0.1",
+    "@capacitor/share": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

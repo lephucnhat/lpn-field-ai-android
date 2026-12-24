@@ -1,0 +1,20 @@
+# Khóa ký số Android (TUYỆT ĐỐI KHÔNG COMMIT)
+_keystore_private/
+*.jks
+*.keystore
+*.p12
+keystore_meta.json
+
+# Thư mục tạm, log, build local
+_cache/
+logs/
+releases/
+STOP.flag
+*.env
+.env*
+
+# Dependencies & Android generated build
+native_capacitor/node_modules/
+native_capacitor/android/
+__pycache__/
+*.pyc

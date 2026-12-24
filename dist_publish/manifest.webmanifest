@@ -1,0 +1,16 @@
+{
+  "name": "LPN Field AI V11 — GIS Hiện trường 12/12 Trục",
+  "short_name": "LPN Field AI",
+  "description": "Web-PWA GIS hiện trường V11: MBTiles, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Tổ đội Chấm cơm, Đồng bộ Google Drive, 4 ngôn ngữ VI/EN/LO/ID & 4 Trụ cột AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "lang": "vi",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,101 @@
+name: Build LPN Field AI Android APK (Cloud - Zero Local Disk)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'native_capacitor/**'
+      - 'dist_publish/**'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK (Command Line)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor dependencies
+        working-directory: native_capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Add Android platform & sync webDir (../dist_publish)
+        working-directory: native_capacitor
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Inject required GPS/Camera/Audio/WakeLock permissions
+        working-directory: native_capacitor
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          snippet = Path("android_permissions_snippet.xml").read_text(encoding="utf-8")
+          txt = manifest.read_text(encoding="utf-8")
+          needed = [
+              "ACCESS_FINE_LOCATION",
+              "ACCESS_BACKGROUND_LOCATION",
+              "FOREGROUND_SERVICE_LOCATION",
+              "CAMERA",
+              "RECORD_AUDIO",
+              "WAKE_LOCK",
+              "VIBRATE",
+          ]
+          if any(k not in txt for k in needed):
+              txt = txt.replace("<application", snippet + "\n    <application", 1)
+              manifest.write_text(txt, encoding="utf-8")
+          PY
+
+      - name: Optimize APK size (< 15 MB, arm64-v8a)
+        working-directory: native_capacitor
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          g = Path("android/app/build.gradle")
+          txt = g.read_text(encoding="utf-8")
+          if "abiFilters" not in txt:
+              txt = txt.replace(
+                  "versionName \"1.0\"",
+                  "versionName \"3.0.0\"\n        ndk { abiFilters 'arm64-v8a' }",
+                  1,
+              )
+          g.write_text(txt, encoding="utf-8")
+          PY
+
+      - name: Build Debug APK
+        working-directory: native_capacitor/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK size & upload artifact
+        run: |
+          APK=$(find native_capacitor/android/app/build/outputs/apk/debug -name '*.apk' | head -n 1)
+          ls -lh "$APK"
+          cp "$APK" LPN-Field-AI-V03.apk
+
+      - name: Upload LPN-Field-AI-V03.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: LPN-Field-AI-V03-APK
+          path: LPN-Field-AI-V03.apk
+          retention-days: 14

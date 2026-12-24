@@ -1,0 +1,84 @@
+{
+  "current_version": "V11",
+  "build": 11,
+  "updated_at": "24/12 22:50",
+  "history": [
+    {
+      "version": "V11",
+      "ts": "24/12 22:50",
+      "model": "system-upgrade+deepseek-verified",
+      "title": "Đột phá toàn diện 12/12 trục vượt trội LVTField & Gọt UX Mobile 390px",
+      "detail": "Tích hợp đọc trực tiếp .mbtiles thuần JS, GeoTIFF DEM thật (Horn 3×3/mặt cắt), EUDR CCW RFC 7946, xuất AutoCAD .dxf & bản đồ in A4–A0 SVG/PDF, Plugin QGIS (LPN_Field_QGIS_Bridge.zip + Sentinel-2), GPS thích ứng Kalman U10, Foreground GPS Android (native_capacitor), Tổ đội & Sổ Chấm công/Chấm cơm CSV BOM, Đồng bộ Google Apps Script Webhook, 4 ngôn ngữ VI/EN/LO/ID, Header >=44px, map<=8/data<=7 nút cốt lõi, đồng bộ động <title>."
+    },
+    {
+      "version": "V10",
+      "ts": "24/12 22:15",
+      "model": "system-upgrade+deepseek-verified",
+      "title": "Thực thi mã thật U03/U04/U05/U06/U09, vá BYOK Gemini 3 & khóa Real-Code Gate",
+      "detail": "Hiện thực hóa 100% offline: field-tools.js (Horn 3×3 độ dốc/hướng phơi, Mặt cắt cao độ Canvas, Cắt hội giao la bàn 2 trạm, Dẫn đường mốc VN-2000), Carbon/CO2e theo loài đặc thù VN trong otc-engine.js, vá BYOK ai-copilot.js sang gemini-3-flash-preview, xác minh DeepSeek HTTP 200 ($1.99) + failover đa khóa và khóa Real-Code Gate chặn tăng bản ảo."
+    },
+    {
+      "version": "V09",
+      "ts": "24/12 21:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Đo khoảng cách quang học & la bàn phương vị cắt hội giao",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U06.md (gemini/gemini-3-flash-preview)."
+    },
+    {
+      "version": "V08",
+      "ts": "24/12 19:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Vẽ mặt cắt địa hình dọc tuyến tuần tra (Elevation Profile)",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U05.md (gemini/gemini-3-flash-preview)."
+    },
+    {
+      "version": "V07",
+      "ts": "24/12 17:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Tính sinh khối & tín chỉ Carbon rừng theo loài đặc thù Việt Nam",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U04.md (gemini/gemini-3-flash-preview)."
+    },
+    {
+      "version": "V06",
+      "ts": "24/12 15:42",
+      "model": "gemini/gemini-3-flash-preview",
+      "title": "Phân tích độ dốc & hướng phơi địa hình DEM ngoại tuyến",
+      "detail": "AI xuất đặc tả kỹ thuật docs/EVOLVE_U03.md (gemini/gemini-3-flash-preview)."
+    },
+    {
+      "version": "V05",
+      "ts": "24/12 05:42",
+      "model": "deterministic-code",
+      "title": "Viền focus-visible vàng AAA hỗ trợ ngoài trời & bàn phím",
+      "detail": "Bổ sung viền focus-visible vàng AAA hỗ trợ điều hướng ngoài trời."
+    },
+    {
+      "version": "V04",
+      "ts": "24/12 03:42",
+      "model": "deterministic-code",
+      "title": "Nút kiểm tra nhanh dung lượng cache Offline ngay tại tab Dữ liệu",
+      "detail": "Thêm nút kiểm tra nhanh bộ nhớ đệm Offline (Cache) tại tab Dữ liệu & EUDR."
+    },
+    {
+      "version": "V03",
+      "ts": "24/12 02:05",
+      "model": "system-upgrade",
+      "title": "Nâng cấp đột phá V03: Triệt tiêu 3 giới hạn Web-PWA & Tự tối ưu có thước đo",
+      "detail": "Tích hợp OLED Pocket GPS Tracker (Wake Lock + màn hình đen tuyền 98% + trượt mở khóa + Crash-Resilient IndexedDB + cảnh báo đứt >30s/lệch >15m), Lá chắn Dữ liệu Bất tử (.lpn-backup nén SHA-256 + Persistent Storage + nhắc sau 3 lô), Gói QGIS Hoàn Chỉnh (.zip: GeoJSON + CSV góc ranh VN-2000 BOM + FRMS 11 trường + kiểu dáng .qml) & QR chia sẻ ranh lô không cần mạng."
+    },
+    {
+      "version": "V02",
+      "ts": "24/12 01:40",
+      "model": "system-upgrade",
+      "title": "Nâng cấp đột phá V02 vượt chuẩn LVTField",
+      "detail": "Tích hợp Leaflet-Geoman (vẽ/sửa/cắt/bắt dính/ghép lô), Shapefile .zip tự nhận VN-2000, Dexie Offline Area Tile Cache, phân hệ OTC Lâm nghiệp + biểu đồ cấp kính + Carbon, CSDL 699 loài cây tìm kiếm <50ms, chuẩn EUDR EU 2023/1115, [AI 4] + giọng đọc TTS tiếng Việt, nhãn Tiến hóa trực tiếp."
+    },
+    {
+      "version": "V01",
+      "ts": "24/12 01:22",
+      "model": "system-upgrade",
+      "title": "Bản dựng nền tảng Offline-First PWA",
+      "detail": "Leaflet 1.9.4 + Turf.js 7.2 + PMTiles 3.2 vendored cục bộ, VN-2000 7 tham số QĐ 05/2007 (sai số 0.0000 m vs pyproj), 63/34 tỉnh, ảnh đóng dấu watermark, xuất QGIS (GeoJSON/KML/GPX/CSV BOM), 3 lõi AI & Zalo WebView."
+    }
+  ]
+}
