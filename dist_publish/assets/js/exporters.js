@@ -462,7 +462,7 @@
       type: 'FeatureCollection',
       name: 'LPN_LamNghiep_LoRung',
       metadata: {
-        generator: 'LPN Field AI V03 (FRMS / CheckCCRQT)',
+        generator: 'LPN Field AI (FRMS / CheckCCRQT)',
         crs_wgs84: 'urn:ogc:def:crs:OGC:1.3:CRS84',
         vn2000_province: meta.provinceName,
         vn2000_central_meridian: meta.lon0,
@@ -618,7 +618,7 @@
     }
     var meta = crsMeta || { provinceName: 'Quảng Trị', lon0: 106.25, k0: 0.9999 };
     var guide =
-      'HUONG DAN MO GOI QGIS HOAN CHINH — LPN FIELD AI V03\n' +
+      'HUONG DAN MO GOI QGIS HOAN CHINH — LPN FIELD AI\n' +
       '==================================================\n' +
       '1. Giai nen thu muc nay vao may tinh.\n' +
       '2. Keo tha tep LPN_LamNghiep_LoRung.geojson vao cua so QGIS.\n' +

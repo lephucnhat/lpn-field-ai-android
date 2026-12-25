@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="LPN Field AI V12 — Web-PWA GIS hiện trường 12/12 trục: Lazy-load Cold Start siêu tốc, MBTiles 133×, 5.000 lô Canvas, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Android 15 (API 35) & 4 Trụ cột AI.">
-  <title>LPN Field AI V12 — GIS Hiện&nbsp;trường, OTC &amp; GeoAI</title>
+  <meta name="description" content="LPN Field AI — Đo đạc &amp; Lâm nghiệp Thông minh 100% Offline: VN-2000 chuẩn 7 tham số, MBTiles, GeoTIFF DEM, EUDR CCW RFC 7946, AutoCAD DXF, In A4–A0, Plugin QGIS, Tổ đội &amp; 4 Trụ cột AI.">
+  <title>LPN Field AI — Đo đạc &amp; Lâm nghiệp Thông minh</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -19,13 +19,12 @@
         <img src="./assets/icon-192.png" alt="Logo LPN Field AI" class="brand-logo">
         <span class="brand-title">LPN Field&nbsp;AI</span>
         <span id="netStatusBadge" class="status-pill pill-online">Online</span>
-        <button id="btnEvolutionBadge" type="button" class="hdr-btn hdr-ver" title="Xem nhật ký tự tiến hóa &amp; cập nhật bản mới">V12 • 25/12</button>
       </div>
       <div class="header-controls">
         <button id="btnFontDown" type="button" class="hdr-btn" title="Giảm cỡ chữ">A-</button>
         <span id="fontScaleLabel" class="hdr-scale">100%</span>
         <button id="btnFontUp" type="button" class="hdr-btn" title="Tăng cỡ chữ">A+</button>
-        <button id="btnThemeToggle" type="button" class="hdr-btn" title="Chuyển chế độ màu Nắng gắt / Giấy Dó / Đêm rừng">Nắng gắt</button>
+        <button id="btnThemeToggle" type="button" class="hdr-btn" data-i18n="theme_sunlight" title="Chuyển chế độ màu Nắng gắt / Giấy Dó / Đêm rừng">Nắng gắt</button>
       </div>
     </div>
   </header>
@@ -35,7 +34,7 @@
   </div>
 
   <div id="swUpdateBanner" class="update-banner" hidden>
-    <span id="swUpdateText">🚀 Có bản V12 mới — Chạm để cập nhật ngay</span>
+    <span id="swUpdateText">🚀 Có bản cập nhật mới — Chạm để làm mới</span>
     <button id="btnSwBannerUpdate" type="button" class="btn-mini btn-update-cta">Cập nhật ngay</button>
   </div>
 
@@ -60,28 +59,28 @@
       <div class="card">
         <div class="gps-strip">
           <div class="gps-item">
-            <span class="gps-label">WGS-84 (GPS)</span>
+            <span class="gps-label" data-i18n="gps_wgs84">WGS-84 (GPS)</span>
             <span id="gpsWgs84" class="gps-val">16.805500, 106.982500</span>
           </div>
           <div class="gps-item">
-            <span class="gps-label">VN-2000 (X Bắc | Y Đông)</span>
+            <span class="gps-label" data-i18n="gps_vn2000">VN-2000 (X Bắc | Y Đông)</span>
             <span id="gpsVn2000" class="gps-val">Đang tính…</span>
           </div>
           <div class="gps-item">
-            <span class="gps-label">Sai số / Cao độ / La bàn</span>
+            <span class="gps-label" data-i18n="gps_acc_alt_compass">Sai số / Cao độ / La bàn</span>
             <span class="gps-val">
-              <span id="gpsAccuracyBadge" class="acc-badge acc-mid">Chưa dò</span>
+              <span id="gpsAccuracyBadge" class="acc-badge acc-mid" data-i18n="acc_pending">Chưa dò</span>
               <span id="gpsAltitude">—</span> • <span id="gpsCompass">—</span>
             </span>
           </div>
         </div>
 
-        <div class="toolbar-row">
+        <div class="toolbar-row map-gps-bar">
           <select id="baseLayerSelect" style="width:auto;min-width:155px;flex:1;" title="Chọn lớp bản đồ nền">
-            <option value="satellite">🛰️ Vệ tinh (Esri + Cache)</option>
-            <option value="topo">⛰️ Địa hình (Topo + Cache)</option>
-            <option value="osm">🗺️ OpenStreetMap (Cache)</option>
-            <option value="offline">📴 Lưới 100% Offline</option>
+            <option value="satellite" data-i18n="layer_sat">🛰️ Vệ tinh (Esri)</option>
+            <option value="topo" data-i18n="layer_topo">⛰️ Địa hình (Topo)</option>
+            <option value="osm" data-i18n="layer_osm">🗺️ Bản đồ OSM</option>
+            <option value="offline" data-i18n="layer_offline">📴 Lưới Offline</option>
           </select>
           <button id="btnLocateGps" type="button" class="btn btn-primary" data-i18n="btn_gps">📡 Bật GPS</button>
           <button id="btnPinGps" type="button" class="btn btn-accent" data-i18n="btn_pin">📍 Chấm GPS</button>
@@ -93,7 +92,7 @@
           <div id="map"></div>
         </div>
 
-        <div class="toolbar-row">
+        <div class="toolbar-row map-mode-grid">
           <button type="button" class="btn mode-btn active" data-mode="point" data-i18n="mode_point">• Điểm</button>
           <button type="button" class="btn mode-btn" data-mode="line" data-i18n="mode_line">╱ Tuyến</button>
           <button type="button" class="btn mode-btn" data-mode="polygon" data-i18n="mode_poly">⬠ Vùng</button>
@@ -112,13 +111,13 @@
         </div>
 
         <div id="trackControls" class="toolbar-row" hidden>
-          <button id="btnTrackStart" type="button" class="btn btn-primary">▶ Bắt đầu ghi vết GPS</button>
-          <button id="btnTrackStop" type="button" class="btn btn-danger" disabled>⏹ Khép vùng &amp; Lưu</button>
+          <button id="btnTrackStart" type="button" class="btn btn-primary" data-i18n="btn_track_start">▶ Bắt đầu ghi vết GPS</button>
+          <button id="btnTrackStop" type="button" class="btn btn-danger" disabled data-i18n="btn_track_stop">⏹ Khép vùng &amp; Lưu</button>
           <span id="trackPointCount" class="stat-chip">0 điểm GPS</span>
           <span id="wakeLockMiniStatus" class="tag-pill">Wake Lock: Chờ bật</span>
         </div>
 
-        <div id="liveMetricBar" class="metric-bar">Chạm bản đồ, dùng công cụ Leaflet-Geoman bên trái bản đồ hoặc bấm "Chấm GPS".</div>
+        <div id="liveMetricBar" class="metric-bar" data-i18n="map_hint_default">Chạm bản đồ, dùng công cụ vẽ bên trái bản đồ hoặc bấm "Chấm GPS".</div>
         <div id="eudrWarningBanner" class="warn-banner" hidden></div>
 
         <!-- Drawer: Secondary Map Tools & Offline Files (MBTiles / GeoTIFF DEM / SHP / PMTiles) -->
@@ -139,7 +138,7 @@
 
           <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px;">
             <div>
-              <strong>📍 Dẫn đường mốc VN-2000 (Go-To Waypoint — U09)</strong>
+              <strong>📍 Dẫn đường tới mốc tọa độ VN-2000</strong>
               <div class="form-grid" style="margin-top:6px;">
                 <div class="field"><label for="gotoVnX">X Bắc (m)</label><input id="gotoVnX" type="number" step="0.01" value="1859050"></div>
                 <div class="field"><label for="gotoVnY">Y Đông (m)</label><input id="gotoVnY" type="number" step="0.01" value="578050"></div>
@@ -149,8 +148,8 @@
             </div>
 
             <div>
-              <strong>🔥 Cắt hội giao La bàn 2 trạm (U06)</strong>
-              <div class="form-grid" style="margin-top:6px;">
+              <strong>🔥 Cắt hội giao La bàn 2 trạm</strong>
+              <div class="form-grid-3" style="margin-top:6px;">
                 <div class="field"><label for="triLat1">Trạm 1 Lat</label><input id="triLat1" type="number" step="0.000001" value="16.8050"></div>
                 <div class="field"><label for="triLon1">Trạm 1 Lon</label><input id="triLon1" type="number" step="0.000001" value="106.9800"></div>
                 <div class="field"><label for="triAz1">Phương vị 1 (°)</label><input id="triAz1" type="number" step="0.5" value="45"></div>
@@ -163,10 +162,10 @@
             </div>
 
             <div>
-              <strong>⛰️ Độ dốc Horn 3×3 (DEM thật / mẫu) &amp; Mặt cắt Cao độ (U03 + U05)</strong>
+              <strong>⛰️ Phân tích Độ dốc Địa hình &amp; Mặt cắt Cao độ</strong>
               <div class="toolbar-row"><button id="btnCalcTerrainProfile" type="button" class="btn">📈 Phân tích địa hình &amp; Vẽ mặt cắt</button></div>
               <div id="terrainSummary" class="data-card-meta">Sẵn sàng phân tích địa hình.</div>
-              <canvas id="elevProfileCanvas" class="chart-canvas" width="560" height="180" style="height:180px;"></canvas>
+              <canvas id="elevProfileCanvas" class="chart-canvas" width="560" height="180" style="height:180px;" hidden></canvas>
             </div>
           </div>
         </details>
@@ -234,6 +233,7 @@
           <div id="ai4OtcOutput" class="ai-output">Nhập cây hoặc bấm "6 cây mẫu", sau đó bấm "[AI 4] Kiểm định OTC".</div>
         </div>
 
+        <div class="mobile-scroll-hint">← Vuốt ngang xem đủ cột &amp; nút Xóa →</div>
         <div class="otc-table-wrap">
           <table class="otc-table">
             <thead><tr><th>#</th><th>Loài cây</th><th>D1.3</th><th>Hvn</th><th>G (m²)</th><th>V (m³)</th><th>Phẩm chất</th><th>Xóa</th></tr></thead>
@@ -286,7 +286,7 @@
 
           <details class="frms-details">
             <summary>🌲 Thuộc tính chuẩn Lâm nghiệp (FRMS / CheckCCRQT)</summary>
-            <div class="form-grid" style="margin-top:8px;">
+            <div class="form-grid-3" style="margin-top:8px;">
               <div class="field"><label for="fMaLo">Mã lô (MaLo)</label><input id="fMaLo" type="text" placeholder="QT-CL-001"></div>
               <div class="field"><label for="fTieuKhu">Tiểu khu</label><input id="fTieuKhu" type="text" placeholder="TK-582"></div>
               <div class="field"><label for="fKhoanh">Khoảnh</label><input id="fKhoanh" type="text" placeholder="K-04"></div>
@@ -423,6 +423,7 @@
           <button id="btnExportLogisticsCsv" type="button" class="btn btn-accent">📊 Xuất Excel CSV Kế toán</button>
         </div>
         <div id="logisticsSummary" class="metric-bar">Chưa có dòng chấm công nào.</div>
+        <div class="mobile-scroll-hint">← Vuốt ngang xem đủ cột &amp; nút Xóa →</div>
         <div class="otc-table-wrap">
           <table class="otc-table">
             <thead><tr><th>Ngày</th><th>Thành viên</th><th>Công</th><th>Suất ăn</th><th>Tổng (đ)</th><th>Xóa</th></tr></thead>
@@ -461,8 +462,8 @@
           <div class="field">
             <label for="provinceGroupSelect">Danh mục tỉnh thành</label>
             <select id="provinceGroupSelect">
-              <option value="63">63 tỉnh thành (TT 973/2001 — Quảng Trị 106°15′)</option>
-              <option value="34">34 tỉnh thành sau sáp nhập (Quảng Trị mới 106°00′)</option>
+              <option value="63">63 tỉnh (TT 973 — QT 106°15′)</option>
+              <option value="34">34 tỉnh (Sáp nhập — QT 106°00′)</option>
             </select>
           </div>
           <div class="field"><label for="provinceSearchInput">Tìm tỉnh (không dấu)</label><input id="provinceSearchInput" type="search" placeholder="VD: quang tri, da nang…"></div>
@@ -498,12 +499,12 @@
               <strong>2 lựa chọn linh hoạt:</strong> Dùng ngay Web-PWA (iPhone / Android / PC, 0 cài đặt) hoặc cài <strong>App Native Android</strong> để ghi GPS ngầm <strong>8+ giờ khi tắt hẳn phím&nbsp;nguồn</strong> đi rừng dài ngày.
             </p>
             <div class="apk-meta-strip">
-              <span>📦 Phiên bản: <strong>V11 (v11.0.0)</strong></span>
-              <span>⚖️ Dung lượng: <strong>3.28 MB</strong></span>
-              <span>🤖 Hỗ trợ: <strong>Android 8–15</strong></span>
+              <span>📦 Phiên bản: <strong>V12 (v12.0.0)</strong></span>
+              <span>⚖️ Dung lượng: <strong>3.30 MB</strong></span>
+              <span>🤖 Hỗ trợ: <strong>Android 8–15 (API 35)</strong></span>
               <span>🛡️ Chữ ký: <strong>apksigner PASS</strong></span>
-              <span class="apk-sha-line">🔑 SHA-256: <code id="apkSha256Short">236ac41876ff…441c7</code>
-                <button id="btnCopyApkSha256" type="button" class="btn-mini" data-sha="236ac41876ff5b4820de6ee4a358571db057f7dfc6dcf5cb8a303c4ad7a441c7" title="Sao chép toàn bộ mã SHA-256">📋 Copy SHA-256</button>
+              <span class="apk-sha-line">🔑 SHA-256: <code id="apkSha256Short">c905459dd31a…33fbe</code>
+                <button id="btnCopyApkSha256" type="button" class="btn-mini" data-sha="c905459dd31af7a60b15aa561cdd4ab3e442d626d33ca43ddf3dd9edbde33fbe" title="Sao chép toàn bộ mã SHA-256">📋 Copy SHA-256</button>
               </span>
             </div>
             <div class="toolbar-row">
@@ -518,6 +519,18 @@
             <canvas id="apkDownloadQrCanvas" width="160" height="160" aria-label="Mã QR tải App Android LPN Field AI"></canvas>
             <div class="apk-qr-caption">Quét từ điện thoại Android để tải thẳng .APK</div>
           </div>
+        </div>
+      </div>
+
+      <div class="card" id="versionInfoCard">
+        <h2>Thông tin Phiên&nbsp;bản &amp; Nhật&nbsp;ký Cập&nbsp;nhật</h2>
+        <p style="margin:4px 0 8px;">
+          Phiên bản hiện tại: <strong id="settingsVersionLabel">V12</strong>
+          <span id="settingsVersionUpdated" style="color:var(--muted);"></span>
+        </p>
+        <div class="toolbar-row">
+          <button id="btnEvolutionBadge" type="button" class="btn">📜 Xem nhật ký tiến hóa</button>
+          <button id="btnCheckAppUpdate" type="button" class="btn btn-primary">🔄 Kiểm tra bản mới</button>
         </div>
       </div>
 
@@ -541,13 +554,13 @@
   </main>
 
   <footer class="app-footer">
-    <strong>LPN Field AI V12</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
+    <strong>LPN Field AI</strong> — <em>Hiểu sâu để thấy bản chất • Sống tỉnh để giữ bình an • Hành đúng để tạo giá trị thực từ Gốc</em> (Cam Lộ, Quảng Trị).
   </footer>
 
   <!-- OLED Pocket Tracker Overlay -->
   <div id="oledPocketOverlay" class="oled-overlay" hidden aria-hidden="true">
     <div class="oled-inner">
-      <div class="oled-title">LPN FIELD AI V12 • ĐANG GHI GPS NGẦM</div>
+      <div class="oled-title">LPN FIELD AI • ĐANG GHI GPS NGẦM</div>
       <div id="oledWakeStatus" class="oled-sub">Wake Lock: ĐANG GIỮ SÁNG</div>
       <div id="oledPowerSave" class="oled-sub" style="color:#fcd34d;">Chế độ thích ứng: Đang dò tốc độ…</div>
       <div class="oled-stats">

@@ -231,7 +231,7 @@
     // Title block at bottom-right
     var tbY = mapY + mapH - 120;
     elems.push('<rect x="' + rpX + '" y="' + tbY + '" width="' + rpW + '" height="120" fill="#f1f5f9" stroke="#064e3b" stroke-width="1.5"/>');
-    elems.push('<text x="' + (rpX + 12) + '" y="' + (tbY + 22) + '" font-family="Arial" font-size="11" font-weight="700" fill="#064e3b">LPN FIELD AI V11 — BẢN ĐỒ KỸ THUẬT</text>');
+    elems.push('<text x="' + (rpX + 12) + '" y="' + (tbY + 22) + '" font-family="Arial" font-size="11" font-weight="700" fill="#064e3b">LPN FIELD AI — BẢN ĐỒ KỸ THUẬT</text>');
     elems.push('<text x="' + (rpX + 12) + '" y="' + (tbY + 42) + '" font-family="Arial" font-size="10" fill="#334155">Đơn vị: ' + xmlEsc(unitName.slice(0, 42)) + '</text>');
     elems.push('<text x="' + (rpX + 12) + '" y="' + (tbY + 60) + '" font-family="Arial" font-size="10" fill="#334155">Khổ giấy: ' + xmlEsc(paper.label) + '</text>');
     elems.push('<text x="' + (rpX + 12) + '" y="' + (tbY + 78) + '" font-family="Arial" font-size="10" fill="#334155">Số đối tượng: ' + list.length + ' • Ngày lập: ' + new Date().toLocaleDateString('vi-VN') + '</text>');

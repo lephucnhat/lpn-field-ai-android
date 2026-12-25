@@ -179,7 +179,7 @@
         species: obj.s || 'Chưa xác định',
         status: 'Đang khảo sát',
         severity: 'Thấp',
-        notes: 'Nhận ngoại tuyến qua Mã QR LPN Field AI V03.',
+        notes: 'Nhận ngoại tuyến qua Mã QR LPN Field AI.',
         photos: [],
         createdAt: new Date().toISOString()
       }

@@ -5,6 +5,13 @@
   "history": [
     {
       "version": "V12",
+      "ts": "25/12 16:10",
+      "model": "system-stabilize+visual-audit-verified",
+      "title": "Vá dứt điểm 5 lỗi đỏ & 7 điểm UX từ kiểm toán thị giác LIVE (v12.0.1)",
+      "detail": "Khôi phục thanh công cụ vẽ/sửa/cắt Leaflet-Geoman khi lazy-load (new L.PM.Map), sửa tab Desktop 6 cột trên 1 hàng, sửa tương phản nút cam .btn-accent:hover, ép [hidden] ẩn chuẩn #trackControls, sửa huy hiệu Online ở chế độ Đêm rừng, gom gọn thanh GPS + lưới 3x2 Mobile, bổ sung i18n 4 ngôn ngữ (GPS strip/layer/theme/track/toast), ẩn canvas cao độ rỗng, bỏ mã nội bộ (U03/U06/U09), thêm gợi ý vuốt bảng & dời toast lên trên tránh che modal."
+    },
+    {
+      "version": "V12",
       "ts": "25/12 00:15",
       "model": "system-stabilize+verified",
       "title": "Chốt hạ bản ổn định thực địa V12: Lazy-load Cold Start, Android 15 (targetSdk=35) & Nhịp bảo trì 24H",

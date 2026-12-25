@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'GitHub Release tag (e.g. v12.0.0)'
+        description: 'GitHub Release tag (e.g. v12.0.1)'
         required: false
-        default: 'v12.0.0'
+        default: 'v12.0.1'
   push:
     branches: [main]
     paths:
@@ -139,8 +139,8 @@ jobs:
 
           gradle = Path("android/app/build.gradle")
           g = gradle.read_text(encoding="utf-8")
-          g = re.sub(r"versionCode\s+\d+", "versionCode 1200", g)
-          g = re.sub(r'versionName\s+"[^"]+"', 'versionName "12.0.0"', g)
+          g = re.sub(r"versionCode\s+\d+", "versionCode 1201", g)
+          g = re.sub(r'versionName\s+"[^"]+"', 'versionName "12.0.1"', g)
           g = re.sub(
               r"(release\s*\{[^}]*?)minifyEnabled\s+false",
               r"\1minifyEnabled true\n            shrinkResources true",
@@ -241,7 +241,7 @@ jobs:
           "$BT_DIR/aapt2" dump badging "$APK" > dist_apk/badging.txt
           grep -E "^(package:|sdkVersion:|targetSdkVersion:|application-label:)" dist_apk/badging.txt
           grep -q "name='vn.lephucnhat.fieldai'" dist_apk/badging.txt
-          grep -q "versionName='12.0.0'" dist_apk/badging.txt
+          grep -q "versionName='12.0.1'" dist_apk/badging.txt
           grep -q "targetSdkVersion:'35'" dist_apk/badging.txt
 
           echo "=== aapt2 manifest check ==="
@@ -269,9 +269,9 @@ jobs:
               "app_name": "LPN Field AI",
               "package": "vn.lephucnhat.fieldai",
               "version": "V12",
-              "version_name": "12.0.0",
-              "version_code": 1200,
-              "tag": "v12.0.0",
+              "version_name": "12.0.1",
+              "version_code": 1201,
+              "tag": "v12.0.1",
               "file_name": "LPN-Field-AI-Android.apk",
               "versioned_file_name": "LPN-Field-AI-V12.apk",
               "size_bytes": len(raw),
@@ -302,7 +302,7 @@ jobs:
       - name: Publish GitHub Release (Public 1-Tap Download)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REL_TAG: ${{ github.event.inputs.release_tag || 'v12.0.0' }}
+          REL_TAG: ${{ github.event.inputs.release_tag || 'v12.0.1' }}
         run: |
           set -euo pipefail
           META_SZ=$(python3 -c "import json; print(json.load(open('dist_apk/release_meta.json'))['size_mb'])")
@@ -313,7 +313,7 @@ jobs:
           cat > /tmp/release_notes.md <<EOF
           ## LPN Field AI V12 — Bản Cài Đặt Android Native Ổn Định Thực Địa (Signed Release APK)
 
-          - **Gói ứng dụng:** \`vn.lephucnhat.fieldai\` • Phiên bản **V12 (\`12.0.0\`, \`versionCode 1200\`)**
+          - **Gói ứng dụng:** \`vn.lephucnhat.fieldai\` • Phiên bản **V12 (\`12.0.1\`, \`versionCode 1201\`)**
           - **Dung lượng thật:** **${META_SZ} MB** (< 15 MB, tối ưu R8/Minify)
           - **Tương thích Android:** API \`${META_MIN}\` – API \`${META_TGT}\` (Android 8–15, chuẩn \`targetSdk=35\` + edge-to-edge WindowInsets)
           - **Nâng cấp V12:** Lazy-load Cold Start (giảm mạnh JS parse ban đầu, vẫn pre-cache 100% offline), lõi **133× `.mbtiles` B-tree `File.slice()`** + **5.000 lô Canvas**, \`ForegroundGpsService\` (khai báo \`foregroundServiceType="location"\` + \`WakeLock\`) ghi GPS liên tục **8+ giờ khi tắt màn hình**.

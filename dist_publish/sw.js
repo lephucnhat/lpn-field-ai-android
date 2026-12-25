@@ -1,7 +1,7 @@
 /* LPN Field AI V12 — Offline-First Service Worker (Dynamic Version + Skip Waiting) */
 'use strict';
 
-var CACHE_NAME = 'lpn-field-ai-v12-751b8525';
+var CACHE_NAME = 'lpn-field-ai-v12-c8ed9938';
 var TILE_CACHE = 'lpn-field-tiles-v4';
 
 var SHELL_ASSETS = [

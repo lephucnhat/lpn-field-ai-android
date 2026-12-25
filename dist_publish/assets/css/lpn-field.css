@@ -62,6 +62,10 @@
   box-sizing: border-box;
 }
 
+[hidden], .toolbar-row[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: calc(16px * var(--lpn-font-scale, 1));
   overflow-x: clip;
@@ -177,21 +181,17 @@ body {
 
 .pill-online { background: #10b981; color: #052e16; }
 .pill-offline { background: #f59e0b; color: #1c1917; }
-
-.tab-bar-6 {
-  grid-template-columns: repeat(6, 1fr);
-}
-
-@media (max-width: 640px) {
-  .tab-bar-6 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+[data-theme="dark"] .pill-online { background: #064e3b; color: #ecfdf5; border: 1.5px solid #34d399; }
+[data-theme="dark"] .pill-offline { background: #78350f; color: #fef3c7; border: 1.5px solid #fbbf24; }
 
 @media (max-width: 480px) {
+  .header-inner { padding: 0 8px; gap: 4px; }
+  .brand-wrap { gap: 5px; }
+  .brand-logo { width: 26px; height: 26px; }
   .brand-title { font-size: 13px; }
   .hdr-scale { display: none; }
-  .hdr-btn { padding: 0 6px; font-size: 11.5px; min-height: 44px; }
+  .hdr-btn { padding: 0 6px; font-size: 11.5px; min-height: 44px; min-width: 34px; }
+  .status-pill { font-size: 11px; padding: 3px 6px; }
 }
 
 .zalo-banner {
@@ -204,39 +204,21 @@ body {
   border-bottom: 1px solid var(--accent);
 }
 
-/* Primary Tab Navigation (5 tabs responsive) */
+/* Primary Tab Navigation (6 tabs single row on Desktop, 3x2 on Mobile) */
 .tab-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
   max-width: 1280px;
   margin: 0 auto;
   padding: 8px 8px 4px;
 }
 
-@media (max-width: 560px) {
-  .tab-bar {
+@media (max-width: 640px) {
+  .tab-bar,
+  .tab-bar-6 {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.hdr-ver {
-  background: rgba(245, 197, 66, 0.22);
-  border-color: #f5c542;
-  color: #fef3c7;
-  max-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 480px) {
-  .hdr-ver {
-    max-width: 82px;
-    font-size: 11px;
-    padding: 0 5px;
-  }
-  .status-pill {
-    display: none;
+    gap: 5px;
   }
 }
 
@@ -268,6 +250,15 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 8px;
   margin: 8px 0;
+}
+
+@media (max-width: 560px) {
+  .otc-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .otc-kpi-grid .otc-kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .otc-kpi {
@@ -492,19 +483,21 @@ body {
   color: var(--brand-ink);
   border-color: var(--brand);
 }
-.btn-primary:hover { background: var(--brand-hover); }
+.btn-primary:hover { background: var(--brand-hover); color: var(--brand-ink); }
 
 .btn-accent {
   background: #d97706;
   color: #ffffff;
   border-color: #b45309;
 }
+.btn-accent:hover { background: #b45309; color: #ffffff; }
 
 .btn-danger {
   background: #b91c1c;
   color: #ffffff;
   border-color: #991b1b;
 }
+.btn-danger:hover { background: #991b1b; color: #ffffff; }
 
 .btn-danger-outline {
   color: var(--danger);
@@ -570,6 +563,86 @@ body {
   gap: 10px;
 }
 
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .form-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 6px 0 -4px;
+}
+
+@media (max-width: 640px) {
+  .mobile-scroll-hint {
+    display: block;
+  }
+}
+
+/* Balanced GPS strip + base layer bar + 3x2 mode grid on Mobile */
+.map-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.map-mode-grid .btn {
+  padding: 8px 6px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .map-gps-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .map-gps-bar #baseLayerSelect {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .map-mode-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .map-mode-grid .btn {
+    padding: 6px 4px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gps-strip {
+    padding: 6px 8px;
+    gap: 4px;
+    margin-bottom: 6px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gps-strip .gps-item:last-child {
+    grid-column: 1 / -1;
+  }
+  .gps-label { font-size: 0.7rem; }
+  .gps-val { font-size: 0.8rem; }
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -601,6 +674,10 @@ textarea {
   border-radius: 10px;
   width: 100%;
   font-family: inherit;
+}
+
+select {
+  padding-right: 30px;
 }
 
 textarea {
@@ -753,7 +830,8 @@ textarea {
 
 .toast-bar {
   position: fixed;
-  bottom: calc(14px + var(--safe-bottom));
+  top: calc(var(--header-h) + var(--safe-top) + 8px);
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2100;
